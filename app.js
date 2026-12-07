@@ -6,23 +6,38 @@ let timerInterval = null;
 let timeRemaining = 120 * 60; // 120 minutes
 
 // Load Home Screen Sets
-window.onload = function() {
+function renderPracticeSets() {
     const grid = document.getElementById("sets-grid");
-    grid.innerHTML = "";
-    practiceSets.forEach((set, index) => {
-        const card = document.createElement("div");
-        card.className = "set-card";
-        card.innerHTML = `
-            <div>
-                <h3>${set.title}</h3>
-                <p>${set.description}</p>
-                <p><strong>कुल प्रश्न:</strong> ${set.questions.length} | <strong>समय:</strong> ${set.durationMinutes} मिनट</p>
-            </div>
-            <button class="start-btn" onclick="startTest(${index})">टेस्ट शुरू करें ▶</button>
-        `;
-        grid.appendChild(card);
-    });
-};
+    if (!grid) return;
+
+    try {
+        if (typeof practiceSets === "undefined" || !Array.isArray(practiceSets)) {
+            throw new Error("practiceSets load nahi ho paya (questions.js mein syntax error ho sakta hai).");
+        }
+
+        grid.innerHTML = "";
+        practiceSets.forEach((set, index) => {
+            const card = document.createElement("div");
+            card.className = "set-card";
+            card.innerHTML = `
+                <div>
+                    <h3>${set.title}</h3>
+                    <p>${set.description}</p>
+                    <p><strong>कुल प्रश्न:</strong> ${set.questions.length} | <strong>समय:</strong> ${set.durationMinutes} मिनट</p>
+                </div>
+                <button class="start-btn" onclick="startTest(${index})">टेस्ट शुरू करें ▶</button>
+            `;
+            grid.appendChild(card);
+        });
+    } catch (err) {
+        grid.innerHTML = `<p style="color:#b91c1c; background:#fee2e2; padding:12px; border-radius:8px;">
+            <strong>Error:</strong> ${err.message}
+        </p>`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", renderPracticeSets);
+
 
 function startTest(setIndex) {
     currentSet = practiceSets[setIndex];
