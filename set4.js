@@ -130,3 +130,5 @@ const set4Data = {
         { "q": "प्र.125. भाषा विज्ञान में 'अर्थविस्तार' का क्या अर्थ है?", "options": ["शब्द के अर्थ का व्यापक होना", "शब्द के अर्थ का संकुचित होना", "शब्द का लुप्त होना", "ध्वनि में परिवर्तन"], "ans": 0 }
     ]
 };
+window.practiceSets = window.practiceSets || [];
+window.practiceSets.push(set4Data);
