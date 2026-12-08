@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गलत उत्तर (Wrong Answers) — समीक्षा</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">✘ गलत उत्तरों की सूची (Wrong Answers)</div>
+        <div style="display:flex; gap:10px; align-items:center;">
+            <a href="unattempted.html" class="clear-btn" style="text-decoration:none;">छोड़े गए प्रश्न ▶</a>
+            <a id="back-to-portal" href="index.html" class="clear-btn" style="text-decoration:none;">⬅ वापस जाएं</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero-card">
+            <h1 id="page-heading">गलत दिए गए उत्तर</h1>
+            <p id="set-subtitle">लोड हो रहा है...</p>
+        </div>
+
+        <div id="filtered-list" class="review-section"></div>
+    </main>
+
+    <script>
+        (function () {
+            const raw = localStorage.getItem("lastExamResult");
+            const listEl = document.getElementById("filtered-list");
+            const subtitleEl = document.getElementById("set-subtitle");
+            const backLink = document.getElementById("back-to-portal");
+
+            if (!raw) {
+                subtitleEl.textContent = "कोई परीक्षा परिणाम नहीं मिला। पहले कोई टेस्ट सबमिट करें।";
+                return;
+            }
+
+            const data = JSON.parse(raw);
+            if (data.backPage) {
+                backLink.href = data.backPage;
+            }
+
+            const wrongItems = data.items.filter(
+                (item) => item.userAnswer !== null && item.userAnswer !== item.ans
+            );
+
+            subtitleEl.textContent = `${data.setTitle} — कुल गलत प्रश्न: ${wrongItems.length}`;
+
+            if (wrongItems.length === 0) {
+                listEl.innerHTML = `<div class="hero-card"><p>बधाई हो! इस टेस्ट में आपका कोई भी उत्तर गलत नहीं हुआ है।</p></div>`;
+                return;
+            }
+
+            listEl.innerHTML = wrongItems.map((item) => {
+                const userOptText = item.options[item.userAnswer] ?? "—";
+                const correctOptText = item.options[item.ans] ?? "—";
+                return `
+                    <div class="question-box" style="margin-bottom:16px;">
+                        <p class="q-text"><strong>${item.q}</strong></p>
+                        <p style="margin-top:8px; color:#c62828;"><strong>आपका उत्तर:</strong> ${userOptText}</p>
+                        <p style="margin-top:4px; color:#1b5e20;"><strong>सही उत्तर:</strong> ${correctOptText}</p>
+                    </div>
+                `;
+            }).join("");
+        })();
+    </script>
+
+</body>
+</html>
