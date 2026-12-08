@@ -77,6 +77,9 @@
                 <div class="stat-box percent"><span id="stat-percent">0%</span><p>सटीकता (Accuracy)</p></div>
             </div>
             <button class="home-btn" onclick="goHome()">🏠 सभी प्रैक्टिस सेट्स पर वापस जाएं</button>
+            <button id="reset-set-btn" class="reset-btn" onclick="resetCurrentSet()">
+    🔄 इस सेट को रीसेट करें (Restart Set)
+            </button>
         </div>
         <div class="review-section">
             <h3>📝 विस्तृत उत्तर विश्लेषण (Answer Key & Review)</h3>
@@ -86,6 +89,9 @@
 
     <script src="tgtSet1.js"></script>
     <script src="tgtSet2.js"></script>
+    <script>
+    const EXAM_CATEGORY = "TGT";
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
