@@ -1,30 +1,85 @@
 let currentSet = null;
+let currentSetIndex = 0;
 let currentQIndex = 0;
 let userAnswers = [];
 let visitedStatus = [];
 let timerInterval = null;
 let timeRemaining = 120 * 60; // 120 minutes
 
+function getExamCategory() {
+    if (typeof EXAM_CATEGORY !== "undefined" && EXAM_CATEGORY) {
+        return EXAM_CATEGORY;
+    }
+    const file = (window.location.pathname.split("/").pop() || "").toLowerCase();
+    if (file.includes("tgt")) return "TGT";
+    if (file.includes("pgt")) return "PGT";
+    return "DEFAULT";
+}
+
+function getSetStorageKey(setIndex) {
+    return `mock_set_result_${getExamCategory()}_${setIndex}`;
+}
+
+function getSavedSetData(setIndex) {
+    try {
+        const raw = localStorage.getItem(getSetStorageKey(setIndex));
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 // Load Home Screen Sets
 window.onload = function() {
+    renderSetsHome();
+};
+
+function renderSetsHome() {
     const grid = document.getElementById("sets-grid");
+    if (!grid || typeof practiceSets === "undefined") return;
     grid.innerHTML = "";
+
     practiceSets.forEach((set, index) => {
+        const saved = getSavedSetData(index);
         const card = document.createElement("div");
         card.className = "set-card";
+
+        const badgeHtml = saved
+            ? `<span class="completed-badge" style="display:inline-block; background:#dcfce7; color:#166534; padding:3px 8px; border-radius:6px; font-size:0.82rem; font-weight:600; margin-bottom:8px;">✓ हल किया गया (${saved.accuracy}%)</span>`
+            : "";
+
+        const btnLabel = saved ? "परिणाम देखें (Result) 📊" : "टेस्ट शुरू करें ▶";
+
         card.innerHTML = `
             <div>
+                ${badgeHtml}
                 <h3>${set.title}</h3>
                 <p>${set.description}</p>
                 <p><strong>कुल प्रश्न:</strong> ${set.questions.length} | <strong>समय:</strong> ${set.durationMinutes} मिनट</p>
             </div>
-            <button class="start-btn" onclick="startTest(${index})">टेस्ट शुरू करें ▶</button>
+            <button class="start-btn" onclick="startTest(${index})">${btnLabel}</button>
         `;
         grid.appendChild(card);
     });
-};
+}
 
 function startTest(setIndex) {
+    currentSetIndex = setIndex;
+    currentSet = practiceSets[setIndex];
+    if (!currentSet) return;
+
+    // यदि यह सेट पहले ही इस डिवाइस पर पूरा हो चुका है, तो सीधे रिजल्ट दिखाएँ
+    const savedResult = getSavedSetData(setIndex);
+    if (savedResult) {
+        showSavedResult(savedResult);
+        return;
+    }
+
+    launchFreshExam(setIndex);
+}
+
+function launchFreshExam(setIndex) {
+    currentSetIndex = setIndex;
     currentSet = practiceSets[setIndex];
     currentQIndex = 0;
     userAnswers = new Array(currentSet.questions.length).fill(null);
@@ -42,13 +97,23 @@ function startTest(setIndex) {
     startTimer();
 }
 
+function resetCurrentSet() {
+    const ok = confirm("क्या आप इस सेट का परिणाम हटाकर इसे शुरू से दोबारा हल करना चाहते हैं? (बाकी सभी सेट सुरक्षित रहेंगे)");
+    if (!ok) return;
+
+    // केवल वर्तमान सेट की स्टोरेज की हटाएँ, बाकी सभी सेट्स सुरक्षित रहेंगे
+    localStorage.removeItem(getSetStorageKey(currentSetIndex));
+    renderSetsHome();
+    launchFreshExam(currentSetIndex);
+}
+
 function startTimer() {
     clearInterval(timerInterval);
     timerInterval = setInterval(() => {
         timeRemaining--;
         let mins = Math.floor(timeRemaining / 60);
         let secs = timeRemaining % 60;
-        document.getElementById("timer").innerText = 
+        document.getElementById("timer").innerText =
             `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
         if (timeRemaining <= 0) {
@@ -182,25 +247,25 @@ function saveResultForReviewPages(setObj, answers) {
     };
 
     localStorage.setItem("lastExamResult", JSON.stringify(reviewPayload));
+    return reviewPayload;
 }
 
-function submitTest() {
-    clearInterval(timerInterval);
-    document.getElementById("exam-screen").classList.add("hidden");
-    document.getElementById("timer-box").classList.add("hidden");
+function renderResultView(setObj, answers) {
+    document.getElementById("home-screen")?.classList.add("hidden");
+    document.getElementById("exam-screen")?.classList.add("hidden");
+    document.getElementById("timer-box")?.classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
 
-    // wrong.html और unattempted.html पेजों के लिए परिणाम सुरक्षित करें
-    saveResultForReviewPages(currentSet, userAnswers);
+    saveResultForReviewPages(setObj, answers);
 
     let correct = 0, wrong = 0, unattempted = 0;
-    const total = currentSet.questions.length;
+    const total = setObj.questions.length;
     const reviewContainer = document.getElementById("review-container");
     reviewContainer.innerHTML = "";
     const labels = ["A", "B", "C", "D"];
 
-    currentSet.questions.forEach((qObj, idx) => {
-        const userAns = userAnswers[idx];
+    setObj.questions.forEach((qObj, idx) => {
+        const userAns = answers[idx] !== undefined ? answers[idx] : null;
         const rightAns = qObj.ans;
         let statusClass = "";
         let statusText = "";
@@ -232,15 +297,46 @@ function submitTest() {
     });
 
     const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1) : 0;
-    document.getElementById("result-set-name").innerText = currentSet.title;
+    document.getElementById("result-set-name").innerText = setObj.title;
     document.getElementById("stat-total").innerText = total;
     document.getElementById("stat-correct").innerText = correct;
     document.getElementById("stat-wrong").innerText = wrong;
     document.getElementById("stat-unattempted").innerText = unattempted;
     document.getElementById("stat-percent").innerText = `${accuracy}%`;
+
+    return {
+        setIndex: currentSetIndex,
+        category: getExamCategory(),
+        setTitle: setObj.title,
+        userAnswers: answers,
+        total,
+        correct,
+        wrong,
+        unattempted,
+        accuracy,
+        savedAt: Date.now()
+    };
+}
+
+function showSavedResult(savedData) {
+    clearInterval(timerInterval);
+    currentSet = practiceSets[savedData.setIndex] || currentSet;
+    userAnswers = savedData.userAnswers || [];
+    renderResultView(currentSet, userAnswers);
+}
+
+function submitTest() {
+    clearInterval(timerInterval);
+    const summary = renderResultView(currentSet, userAnswers);
+
+    // केवल वर्तमान सेट और श्रेणी का परिणाम localStorage में सेव करें
+    localStorage.setItem(getSetStorageKey(currentSetIndex), JSON.stringify(summary));
+    renderSetsHome();
 }
 
 function goHome() {
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("home-screen").classList.remove("hidden");
-            }
+    renderSetsHome();
+        }
+                                    
