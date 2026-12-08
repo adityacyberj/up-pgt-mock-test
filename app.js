@@ -6,38 +6,23 @@ let timerInterval = null;
 let timeRemaining = 120 * 60; // 120 minutes
 
 // Load Home Screen Sets
-function renderPracticeSets() {
+window.onload = function() {
     const grid = document.getElementById("sets-grid");
-    if (!grid) return;
-
-    try {
-        if (typeof practiceSets === "undefined" || !Array.isArray(practiceSets)) {
-            throw new Error("practiceSets load nahi ho paya (questions.js mein syntax error ho sakta hai).");
-        }
-
-        grid.innerHTML = "";
-        practiceSets.forEach((set, index) => {
-            const card = document.createElement("div");
-            card.className = "set-card";
-            card.innerHTML = `
-                <div>
-                    <h3>${set.title}</h3>
-                    <p>${set.description}</p>
-                    <p><strong>कुल प्रश्न:</strong> ${set.questions.length} | <strong>समय:</strong> ${set.durationMinutes} मिनट</p>
-                </div>
-                <button class="start-btn" onclick="startTest(${index})">टेस्ट शुरू करें ▶</button>
-            `;
-            grid.appendChild(card);
-        });
-    } catch (err) {
-        grid.innerHTML = `<p style="color:#b91c1c; background:#fee2e2; padding:12px; border-radius:8px;">
-            <strong>Error:</strong> ${err.message}
-        </p>`;
-    }
-}
-
-document.addEventListener("DOMContentLoaded", renderPracticeSets);
-
+    grid.innerHTML = "";
+    practiceSets.forEach((set, index) => {
+        const card = document.createElement("div");
+        card.className = "set-card";
+        card.innerHTML = `
+            <div>
+                <h3>${set.title}</h3>
+                <p>${set.description}</p>
+                <p><strong>कुल प्रश्न:</strong> ${set.questions.length} | <strong>समय:</strong> ${set.durationMinutes} मिनट</p>
+            </div>
+            <button class="start-btn" onclick="startTest(${index})">टेस्ट शुरू करें ▶</button>
+        `;
+        grid.appendChild(card);
+    });
+};
 
 function startTest(setIndex) {
     currentSet = practiceSets[setIndex];
@@ -179,11 +164,34 @@ function confirmSubmit() {
     }
 }
 
+function saveResultForReviewPages(setObj, answers) {
+    const currentFile = window.location.pathname.split("/").pop() || "pgt.html";
+    const backPage = currentFile.includes("tgt") ? "tgt.html" : "pgt.html";
+
+    const reviewPayload = {
+        setTitle: setObj.title,
+        backPage: backPage,
+        savedAt: Date.now(),
+        items: setObj.questions.map((item, idx) => ({
+            qNumber: idx + 1,
+            q: item.q,
+            options: item.options,
+            ans: item.ans,
+            userAnswer: answers[idx] !== undefined ? answers[idx] : null
+        }))
+    };
+
+    localStorage.setItem("lastExamResult", JSON.stringify(reviewPayload));
+}
+
 function submitTest() {
     clearInterval(timerInterval);
     document.getElementById("exam-screen").classList.add("hidden");
     document.getElementById("timer-box").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
+
+    // wrong.html और unattempted.html पेजों के लिए परिणाम सुरक्षित करें
+    saveResultForReviewPages(currentSet, userAnswers);
 
     let correct = 0, wrong = 0, unattempted = 0;
     const total = currentSet.questions.length;
@@ -235,4 +243,4 @@ function submitTest() {
 function goHome() {
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("home-screen").classList.remove("hidden");
-      }
+            }
