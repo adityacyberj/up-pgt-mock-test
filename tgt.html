@@ -66,8 +66,14 @@
             <div class="stats-grid">
                 <div class="stat-box total"><span id="stat-total">0</span><p>कुल प्रश्न</p></div>
                 <div class="stat-box correct"><span id="stat-correct">0</span><p>सही उत्तर (✔)</p></div>
-                <div class="stat-box wrong"><span id="stat-wrong">0</span><p>गलत उत्तर (✘)</p></div>
-                <div class="stat-box unattempted"><span id="stat-unattempted">0</span><p>छोड़े गए</p></div>
+                <div class="stat-box wrong" onclick="window.location.href='wrong.html'" style="cursor:pointer;" title="गलत उत्तर देखने के लिए टैप करें">
+                    <span id="stat-wrong">0</span>
+                    <p>गलत उत्तर (✘) — देखें ▶</p>
+                </div>
+                <div class="stat-box unattempted" onclick="window.location.href='unattempted.html'" style="cursor:pointer;" title="छोड़े गए प्रश्न देखने के लिए टैप करें">
+                    <span id="stat-unattempted">0</span>
+                    <p>छोड़े गए — देखें ▶</p>
+                </div>
                 <div class="stat-box percent"><span id="stat-percent">0%</span><p>सटीकता (Accuracy)</p></div>
             </div>
             <button class="home-btn" onclick="goHome()">🏠 सभी प्रैक्टिस सेट्स पर वापस जाएं</button>
