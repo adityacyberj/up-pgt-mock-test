@@ -1,7 +1,7 @@
-const Set6Data{
-        title: "UP PGT संस्कृत — प्रैक्टिस सेट-1 (120 प्रश्न)",
-        description: "खण्ड-अ (GK/GS, करेंट अफेयर्स 2025–26, अर्थशास्त्र, राजनीति व SST — प्र. 1 से 30) + खण्ड-ब (UP PGT संस्कृत पाठ्यक्रम — प्र. 31 से 120)",
-        durationMinutes: 120,
+const set6Data = {
+    "title": "UP PGT 2026 संस्कृत — प्रैक्टिस सेट-3 (125 प्रश्न)",
+    "description": "खण्ड-अ (GK/GS, करेंट अफेयर्स व शिक्षण - 30 प्रश्न) + खण्ड-ब (संस्कृत मुख्य विषय - 95 प्रश्न) [सेट-3]",
+    "durationMinutes": 120,
         questions: [
             // --- खण्ड-अ: Current Affairs (2025–26), GK/GS, Economics, Polity & SST (प्रश्न 1 से 30) ---
             { q: "प्र.1. (Current Affairs 2026) 26 जनवरी 2026 को घोषित पद्म पुरस्कारों (2026) में कुल कितनी विभूतियों को सम्मानित करने की स्वीकृति दी गई?", options: ["113", "131", "141", "121"], ans: 1 },
@@ -130,4 +130,4 @@ const Set6Data{
     }
 ];
 window.practiceSets = window.practiceSets || [];
-window.practiceSets.push(Set6Data);
+window.practiceSets.push(set6Data);
