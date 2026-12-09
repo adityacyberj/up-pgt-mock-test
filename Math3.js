@@ -1,6 +1,6 @@
 const Math3 = {
-    "title": "UP TGT Mathematics Mock Test — Set-3 (120 Questions)",
-    "description": "GK/GS (30 Qs) + Mathematics Syllabus: Algebra, Calculus, Trigonometry, Geometry, Vectors, Statics & Dynamics (90 Qs) [Hindi + English]",
+    "title": "UP TGT Mathematics Mock Test — Set-3 (125 Questions)",
+    "description": "GK/GS (30 Qs) + Mathematics Syllabus: Algebra, Calculus, Trigonometry, Geometry, Vectors, Statics & Dynamics (95 Qs) [Hindi + English]",
     "durationMinutes": 120,
     "questions": [
         { "q": "प्र.1. भारतीय नौसेना ने 8 दिसंबर 2026 को मुंबई में किस स्वदेशी डाइविंग सपोर्ट क्राफ्ट को कमीशन किया?", "options": ["DSC A21", "DSC A15", "DSC A30", "DSC A09"], "ans": 0 },
