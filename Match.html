@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP TGT Mathematics— प्रैक्टिस सेट्स</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🎓 UP TGT Mathematics टेस्ट पोर्टल</div>
+        <div style="display:flex; gap:10px; align-items:center;">
+            <a href="index.html" class="clear-btn" style="text-decoration:none;">⬅ परीक्षा बदलें</a>
+            <div id="timer-box" class="timer hidden">⏱ शेष समय: <span id="timer">120:00</span></div>
+        </div>
+    </header>
+
+    <main id="home-screen" class="container">
+        <div class="hero-card">
+            <h1>UP TGT MATHEMATICS Practice Set</h1>
+            <p>अपना प्रैक्टिस सेट चुनें और ऑनलाइन टेस्ट शुरू करें।</p>
+        </div>
+        <div id="sets-grid" class="sets-grid"></div>
+    </main>
+
+    <section id="exam-screen" class="exam-container hidden">
+        <div class="exam-main">
+            <div class="exam-top-bar">
+                <h2 id="current-set-title">प्रैक्टिस सेट</h2>
+                <div class="section-tabs">
+                    <button class="tab-btn active" onclick="jumpToSection(0)">खण्ड-अ (1–30)</button>
+                    <button class="tab-btn" onclick="jumpToSection(30)">खण्ड-ब (31 आगे)</button>
+                </div>
+            </div>
+            <div class="question-box">
+                <div class="q-header">
+                    <span id="q-number-badge" class="badge">प्रश्न 1</span>
+                    <button class="clear-btn" onclick="clearResponse()">उत्तर हटाएं (Clear)</button>
+                </div>
+                <p id="question-text" class="q-text">प्रश्न लोड हो रहा है...</p>
+                <div id="options-container" class="options-list"></div>
+            </div>
+            <div class="exam-footer">
+                <button class="nav-btn prev-btn" onclick="prevQuestion()">⬅ पिछला प्रश्न</button>
+                <button class="nav-btn next-btn" onclick="nextQuestion()">अगला प्रश्न ➡</button>
+                <button class="submit-btn" onclick="confirmSubmit()">✔ टेस्ट सबमिट करें</button>
+            </div>
+        </div>
+        <aside class="palette-sidebar">
+            <h3>प्रश्न पैलेट (Question Palette)</h3>
+            <div class="legend">
+                <span><i class="dot green"></i> उत्तर दिया</span>
+                <span><i class="dot red"></i> छोड़ा गया</span>
+                <span><i class="dot gray"></i> नहीं देखा</span>
+            </div>
+            <div id="palette-grid" class="palette-grid"></div>
+        </aside>
+    </section>
+
+    <section id="result-screen" class="container hidden">
+        <div class="result-card">
+            <h2>📊 परीक्षा परिणाम (Test Result)</h2>
+            <h3 id="result-set-name"></h3>
+            <div class="stats-grid">
+                <div class="stat-box total"><span id="stat-total">0</span><p>कुल प्रश्न</p></div>
+                <div class="stat-box correct"><span id="stat-correct">0</span><p>सही उत्तर (✔)</p></div>
+                <div class="stat-box wrong" onclick="window.location.href='wrong.html'" style="cursor:pointer;" title="गलत उत्तर देखने के लिए टैप करें">
+                    <span id="stat-wrong">0</span>
+                    <p>गलत उत्तर (✘) — देखें ▶</p>
+                </div>
+                <div class="stat-box unattempted" onclick="window.location.href='unattempted.html'" style="cursor:pointer;" title="छोड़े गए प्रश्न देखने के लिए टैप करें">
+                    <span id="stat-unattempted">0</span>
+                    <p>छोड़े गए — देखें ▶</p>
+                </div>
+                <div class="stat-box percent"><span id="stat-percent">0%</span><p>सटीकता (Accuracy)</p></div>
+            </div>
+            <button class="home-btn" onclick="goHome()">🏠 सभी प्रैक्टिस सेट्स पर वापस जाएं</button>
+            <button id="reset-set-btn" class="reset-btn" onclick="resetCurrentSet()">
+    🔄 इस सेट को रीसेट करें (Restart Set)
+            </button>
+        </div>
+        <div class="review-section">
+            <h3>📝 विस्तृत उत्तर विश्लेषण (Answer Key & Review)</h3>
+            <div id="review-container"></div>
+        </div>
+    </section>
+
+    <sript src="Math1.js"></script>
+    <script src="Math2.js"></script>
+    <script src="Math3.js"></script>
+    <script src="Math4.js"></script>
+    <script>script
+    const EXAM_CATEGORY = "TGT";
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
