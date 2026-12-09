@@ -1,4 +1,4 @@
-const pgtSanskritSet1Data = {
+const set5Data = {
 "title": "UP PGT 2026 संस्कृत — प्रैक्टिस सेट-5 (125 प्रश्न)",
     "description": "खण्ड-अ (GK/GS, करेंट अफेयर्स व शिक्षण - 30 प्रश्न) + खण्ड-ब (संस्कृत मुख्य विषय - 95 प्रश्न) [सेट-2]",
     "durationMinutes": 120,
@@ -630,6 +630,6 @@ const pgtSanskritSet1Data = {
 };
 
 window.practiceSets = window.practiceSets || [];
-window.practiceSets.push(pgtSanskritSet1Data);
+window.practiceSets.push(set5Data);
         
             
