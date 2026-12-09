@@ -1,6 +1,6 @@
-const Math4Data={
-    "title": "UP TGT Mathematics Mock Test — Set-1 (120 Questions)",
-    "description": "GK/GS (30 Qs) + Mathematics Syllabus: Algebra, Calculus, Trigonometry, Geometry, Vectors, Statics & Dynamics (90 Qs) [Hindi + English]",
+const Math4 = {
+    "title": "UP TGT 2026 गणित — Math4 (125 प्रश्न)",
+    "description": "प्र. 1 से 30 (करेंट अफेयर्स, GK/GS, SST, अर्थशास्त्र व राजनीति) + प्र. 31 से 125 (UP TGT गणित पाठ्यक्रम)",
     "durationMinutes": 120,
     "questions": [
         { "q": "प्र.1. भारत में 'संविधान दिवस' (Constitution Day) प्रतिवर्ष किस तिथि को मनाया जाता है?", "options": ["26 नवंबर", "15 अगस्त", "26 जनवरी", "30 जनवरी"], "ans": 0 },
@@ -132,5 +132,5 @@ const Math4Data={
 };
 
 window.practiceSets = window.practiceSets || [];
-window.practiceSets.push(Math4Data);
-                                                                                                       
+window.practiceSets.push(Math4);
+                                                                                               
