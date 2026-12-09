@@ -1,6 +1,6 @@
 const Math3 = {
-    "title": "UP TGT 2026 गणित — Math3 (125 प्रश्न)",
-    "description": "प्र. 1 से 30 (नवीन करेंट अफेयर्स 2026, GK/GS, SST, अर्थशास्त्र व राजनीति) + प्र. 31 से 125 (UP TGT गणित पाठ्यक्रम)",
+    "title": "UP TGT Mathematics Mock Test — Set-3 (120 Questions)",
+    "description": "GK/GS (30 Qs) + Mathematics Syllabus: Algebra, Calculus, Trigonometry, Geometry, Vectors, Statics & Dynamics (90 Qs) [Hindi + English]",
     "durationMinutes": 120,
     "questions": [
         { "q": "प्र.1. भारतीय नौसेना ने 8 दिसंबर 2026 को मुंबई में किस स्वदेशी डाइविंग सपोर्ट क्राफ्ट को कमीशन किया?", "options": ["DSC A21", "DSC A15", "DSC A30", "DSC A09"], "ans": 0 },
