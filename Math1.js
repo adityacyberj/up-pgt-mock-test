@@ -1,4 +1,4 @@
-const mathsTgtSet1Data = {
+const Math1Data = {
     "title": "UP TGT Mathematics Mock Test — Set-1 (120 Questions)",
     "description": "GK/GS (30 Qs) + Mathematics Syllabus: Algebra, Calculus, Trigonometry, Geometry, Vectors, Statics & Dynamics (90 Qs) [Hindi + English]",
     "durationMinutes": 120,
@@ -635,4 +635,4 @@ const mathsTgtSet1Data = {
 };
 
 window.practiceSets = window.practiceSets || [];
-window.practiceSets.push(mathsTgtSet1Data);
+window.practiceSets.push(Math1Data);
