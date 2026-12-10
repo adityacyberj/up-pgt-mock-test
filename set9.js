@@ -132,4 +132,4 @@ const set9Data = {
 };
 
 window.practiceSets = window.practiceSets || [];
-window.practiceSets.push(pgtSanskritSet9Data);
+window.practiceSets.push(set9Data);
